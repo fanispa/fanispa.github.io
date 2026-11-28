@@ -61,7 +61,9 @@
   }
   .nav-ekpa img{height:48px;width:auto;display:block;transition:.2s}
   .nav-ekpa:hover img{transform:translateY(-1px)}
-  @media(max-width:900px){ .nav-ekpa{display:none} }
+  @media(max-width:680px){ .nav-ekpa{display:none} }
+  .hero-ekpa{display:none}
+  @media(max-width:680px){ .hero-ekpa{display:block;margin:0 0 26px} .hero-ekpa img{height:46px;width:auto} }
   @media(max-width:1340px){ .nav-ekpa img{height:40px} .brand .sub{font-size:.72rem;max-width:230px} .navlinks{gap:17px} nav{padding-left:24px;padding-right:24px} }
   @media(max-width:1200px) and (min-width:901px){ .brand .sub{display:none !important} }
   @media(max-width:1040px) and (min-width:901px){ .nav-ekpa img{height:34px} .nav-ekpa{margin-left:12px;margin-right:14px;padding-left:12px} .navlinks{gap:13px} .navlinks a{font-size:.84rem} }
@@ -80,7 +82,7 @@
     padding:4px 12px;border-radius:40px;transition:.2s
   }
   .lang button.on{background:var(--amber);color:var(--ink)}
-  .menu-btn{display:none;background:none;border:none;color:var(--paper);cursor:pointer}
+  .menu-btn{display:none;background:none;border:none;color:var(--paper);cursor:pointer;font-size:1.55rem;line-height:1;padding:8px 10px;margin-right:-10px}
 
   /* ---------- Hero ---------- */
   header{
@@ -196,6 +198,23 @@
   .pub .a{font-size:.86rem;color:var(--mute);margin-top:5px;font-weight:400}
   .pub .j{font-size:.82rem;color:#9aa5a1;font-style:italic;white-space:nowrap}
 
+  .pub-toggle{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;margin:-8px 0 30px}
+  .pub-toggle button{background:none;border:0;color:var(--mute);font:inherit;font-size:.86rem;font-weight:500;padding:8px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+  .pub-toggle button.on{background:var(--amber);color:var(--ink)}
+  .pub-group{border-top:1px solid var(--line)}
+  .pub-group:last-child{border-bottom:1px solid var(--line)}
+  .pub-group summary{display:grid;grid-template-columns:84px 1fr auto 28px;gap:24px;align-items:baseline;padding:24px 0;cursor:pointer;list-style:none}
+  .pub-group summary::-webkit-details-marker{display:none}
+  .pg-idx{font-family:var(--serif);font-size:1.3rem;color:var(--amber-on-dark)}
+  .pg-name{font-family:var(--serif);font-size:1.45rem;color:var(--paper)}
+  .pg-count{font-size:.82rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .pg-chev{font-size:1.4rem;color:var(--amber-on-dark);text-align:right;transition:.2s}
+  .pub-group[open] .pg-chev{transform:rotate(45deg)}
+  .pub-group summary:hover .pg-name{color:var(--amber-on-dark)}
+  .pub-group .pub:last-child{border-bottom:0}
+  .pub-group > div{padding-bottom:10px}
+  @media(max-width:900px){ .pub-group summary{grid-template-columns:44px 1fr auto 20px;gap:12px} .pg-name{font-size:1.15rem} }
+
   /* News */
   .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
   .ncard{display:block;border:1px solid var(--line-dark);border-radius:16px;padding:30px;background:rgba(18,36,43,0.025);transition:.3s;text-decoration:none;color:inherit}
@@ -263,7 +282,15 @@
   html[lang="gr"] [data-en]{display:none}
   html[lang="gr"] [data-gr]{display:inline}
 
-  @media(max-width:1000px){ .navlinks{display:none} .menu-btn{display:block} }
+  @media(max-width:1000px){
+    .navlinks{display:none} .menu-btn{display:block}
+    nav.open{background:rgba(18,36,43,.98)}
+    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:rgba(18,36,43,.98);border-bottom:1px solid var(--line);padding:6px 22px 22px;max-height:calc(100vh - 70px);overflow-y:auto}
+    nav.open .navlinks a{display:block;padding:15px 0;font-size:1.05rem;opacity:1;border-bottom:1px solid var(--line)}
+    nav.open .navlinks .lang{align-self:flex-start;margin-top:18px}
+    nav.open .navlinks .lang button{font-size:.9rem;padding:8px 18px}
+  }
   @media(max-width:900px){
     .navlinks{display:none}
     .menu-btn{display:block}
@@ -279,6 +306,16 @@
     section,header{padding-left:22px;padding-right:22px}
   }
   @media(max-width:540px){
+    .brand .sub{display:none !important}
+    .people-grid{gap:26px}
+    .person{display:grid;grid-template-columns:104px 1fr;column-gap:16px;align-items:start}
+    .person .avatar{grid-column:1;grid-row:1 / span 8;width:104px;height:104px;margin:2px 0 0;aspect-ratio:auto}
+    .person > *:not(.avatar){grid-column:2;min-width:0}
+    .person .name{font-size:1.12rem}
+    .person .title{font-size:.84rem}
+    .person .dept,.person .focus{font-size:.82rem}
+    .person .email,.person .web{font-size:.84rem;padding:5px 0;margin-top:4px}
+    .pub-toggle button{padding:10px 18px}
     .research-grid,.people-grid,.methods-grid{grid-template-columns:1fr}
     .hero-stats{gap:30px}
   }
@@ -312,7 +349,7 @@
       <button onclick="setLang('gr')">ΕΛ</button>
     </div>
   </div>
-  <button class="menu-btn" onclick="document.querySelector('.navlinks').style.display='flex';this.style.display='none'">☰</button>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
 </nav>
 
 <header>
@@ -430,6 +467,7 @@
       <span class="sec-eyebrow"><span data-en>Publications</span><span data-gr>Δημοσιεύσεις</span></span>
       <h2><span data-en>Selected publications</span><span data-gr>Επιλεγμένες δημοσιεύσεις</span></h2>
     </div>
+    <div class="pub-toggle"><button data-mode="theme"><span data-en>By theme</span><span data-gr>Ανά θεματική</span></button><button data-mode="year"><span data-en>By year</span><span data-gr>Ανά έτος</span></button></div>
     <div id="pubs"></div>
   </div>
 </section>
@@ -515,6 +553,18 @@ if(CONTACT_FORM_URL_EN||CONTACT_FORM_URL_GR){
   document.getElementById('formLinkGr').href=CONTACT_FORM_URL_GR||CONTACT_FORM_URL_EN;
   document.getElementById('formBlock').hidden=false;
 }
+function toggleMenu(force){
+  const n=document.querySelector('nav'), b=document.querySelector('.menu-btn');
+  const open=(typeof force==='boolean')?force:!n.classList.contains('open');
+  n.classList.toggle('open',open); b.textContent=open?'✕':'☰'; b.setAttribute('aria-expanded',open);
+}
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+window.addEventListener('resize',()=>{ if(innerWidth>1000) toggleMenu(false); });
+(function(){ // ΕΚΠΑ logo above the headline on phones, where the top bar has no room for it
+  const src=document.querySelector('.nav-ekpa'), hero=document.querySelector('.hero-inner');
+  if(!src||!hero) return;
+  const c=src.cloneNode(true); c.className='hero-ekpa'; hero.insertBefore(c,hero.firstChild);
+})();
 const UPPER_SEL='.brand .sub, .eyebrow, .stat .l, .sec-eyebrow, .ncard .date, .cblock .lbl';
 const deTone=s=>s
   .replace(/ά/g,'α').replace(/έ/g,'ε').replace(/ή/g,'η').replace(/ί/g,'ι')
@@ -697,94 +747,108 @@ const surname=n=>n.trim().split(/\s+/).pop();
    Protonotarios. Drop in a DOI from each member's profile using the same
    {yr,t,a,j,url} format. */
 const pubs=[
-  {yr:'2026',t:'Rethinking handedness as a spectrum in clinical work and basic research',a:'Papadatou-Pastou, M.',j:'Nature Reviews Psychology',url:'https://doi.org/10.1038/s44159-026-00640-4'},
-  {yr:'2026',t:'Saccadic eye movements based classification of patients with obsessive-compulsive disorder, patients with schizophrenia and healthy controls using artificial neural networks',a:'Koliaraki, M. N., Smyrnis, N., Asvestas, P., et al.',j:'Cognitive Neurodynamics',url:'https://doi.org/10.1007/s11571-026-10414-6'},
-  {yr:'2026',t:'Pronoun production in the connected speech of Greek-speaking individuals with mild-to-moderate Alzheimer’s disease',a:'Fragkopoulou, K., Manouilidou, C., Markopoulos, G., Varlokosta, S.',j:'Journal of Neurolinguistics',url:'https://doi.org/10.1016/j.jneuroling.2026.101365'},
-  {yr:'2026',t:'Garden path processing in children with Autism Spectrum Disorders: evidence from eye-tracking',a:'Nerantzini, M., Peristeri, E., Alexandropoulou, S., Varlokosta, S.',j:'Research in Autism',url:'https://doi.org/10.1016/j.reia.2026.202968'},
-  {yr:'2026',t:'α5-containing nicotinic acetylcholine receptors regulate state transitions in cortical networks and modulate susceptibility to epileptiform discharges',a:'Kaplanian, A., Vinos, M., Maskos, U., Skaliora, I.',j:'Frontiers in Neural Circuits',url:'https://doi.org/10.3389/fncir.2026.1858893'},
-  {yr:'2026',t:'Sex-dependent alterations in behavioral development of mice lacking α5-nicotinic acetylcholine receptors',a:'Papavranoussi-Daponte, D., Marinos, P., Matala, E., Skaliora, I.',j:'Journal of Neuroscience Research',url:'https://doi.org/10.1002/jnr.70156'},
-  {yr:'2026',t:'Distribution of nouns, verbs, and adjectives in phonemic fluency tasks',a:'Economou, A.',j:'Journal of Clinical and Experimental Neuropsychology',url:'https://doi.org/10.1080/13803395.2026.2650424'},
-  {yr:'2026',t:'Mapping the brain’s glymphatic system',a:'Voumvourakis, K., Thomaidis, N. S., Tsiodras, S.',j:'Biomedicines',url:'https://doi.org/10.3390/biomedicines14020409'},
-  {yr:'2026',t:'Cerebral lateralization of writing in students at risk for dyslexia using functional transcranial Doppler ultrasonography',a:'Papadopoulou, A. K., Vlachos, F., Pervanidou, P., … Papadatou-Pastou, M.',j:'Royal Society Open Science',url:'https://doi.org/10.1098/rsos.260416'},
-  {yr:'2026',t:'State-dependent brain responsiveness, from local circuits to the whole brain',a:'Destexhe, A., Goldman, J. S., … Dwarakanath, A., Panagiotaropoulos, T. I., … Sanchez-Vives, M. V.',j:'eLife (reviewed preprint)',url:'https://elifesciences.org/reviewed-preprints/108768'},
-  {yr:'2026',t:'Anatomical associations between focal mitochondrial metabolism and patterns of neurodegeneration in amyotrophic lateral sclerosis',a:'Tahedl, M., Siah, W. F., … Christidi, F., Kleinerova, J., Bede, P.',j:'Annals of Neurology',url:'https://doi.org/10.1002/ana.78099'},
-  {yr:'2025',t:'Adversarial testing of global neuronal workspace and integrated information theories of consciousness',a:'Cogitate Consortium (incl. Panagiotaropoulos, T. I.)',j:'Nature',url:'https://doi.org/10.1038/s41586-025-08888-1'},
-  {yr:'2025',t:'Prefrontal cortex—nucleus reuniens—hippocampus network exhibits sex-differentiated responses to stress and antidepressant treatment in rats',a:'Kafetzopoulos, V., Kokras, N., … Sotiropoulos, I., Dalla, C.',j:'Psychopharmacology',url:'https://doi.org/10.1007/s00213-024-06667-w'},
-  {yr:'2025',t:'“Phone in the room, mind on the roam”: investigating the impact of mobile phone presence on distraction',a:'Christodoulou, A., Roussos, P.',j:'European Journal of Investigation in Health, Psychology and Education',url:'https://doi.org/10.3390/ejihpe15050074'},
-  {yr:'2025',t:'Narrative production and executive functions in post-stroke agrammatic aphasia',a:'Peristeri, E., Nerantzini, M., Drakoulaki, K., Boznou, A., Varlokosta, S.',j:'Aphasiology',url:'https://doi.org/10.1080/02687038.2024.2393221'},
-  {yr:'2025',t:'Handedness in mental and neurodevelopmental disorders: a systematic review and second-order meta-analysis',a:'Packheiser, J., Borawski, J., Berretz, G., Merklein, S. A., Papadatou-Pastou, M., Ocklenburg, S.',j:'Psychological Bulletin',url:'https://doi.org/10.1037/bul0000471'},
-  {yr:'2025',t:'What silent pauses can ‘tell’ us about the storytelling skills of autistic children: relations between pausing, language skills and executive functions',a:'Peristeri, E., Drakoulaki, K., Boznou, A., Nerantzini, M., Gena, A., Lengeris, A., Varlokosta, S.',j:'Journal of Autism and Developmental Disorders',url:'https://doi.org/10.1007/s10803-024-06523-y'},
-  {yr:'2025',t:'Unveiling predictors of beat perception and rhythm discrimination in typically developing preschoolers',a:'Drakoulaki, K., Anagnostopoulou, C., Guasti, M., Mikros, G., Tillmann, B., Varlokosta, S.',j:'Music & Science',url:'https://doi.org/10.1177/20592043251383292'},
-  {yr:'2025',t:'Linguistic markers of autism spectrum disorder in narrative production: evidence from the Monkey Cartoon storytelling task of the Autism Diagnostic Observation Schedule',a:'Peristeri, E., Drakoulaki, K., Boznou, A., Nerantzini, M., Varlokosta, S.',j:'Autism & Developmental Language Impairments',url:'https://doi.org/10.1177/23969415251331045'},
-  {yr:'2025',t:'Changing pre-service teachers’ beliefs about self-regulated learning: the role of refutational texts and instructional analogies',a:'Skopeliti, I., Kyriakopoulou, N., Androutsopoulou, A.',j:'Behavioral Sciences',url:'https://doi.org/10.3390/bs15121623'},
-  {yr:'2025',t:'Mild cognitive impairment, Alzheimer’s disease dementia, and predictors of driving cessation: a 7-year longitudinal prospective study',a:'Stamatelos, P., Beratis, I. N., … Economou, A., … Papageorgiou, S.',j:'Journal of Alzheimer’s Disease',url:'https://doi.org/10.1177/13872877251333705'},
-  {yr:'2025',t:'Teacher–student relationships and psychosocial adjustment of students with specific learning disorders',a:'Polychroni, F., Kontaratou, D., Kyriakidou, E., Kakouris, V.',j:'Learning Disabilities: Research & Practice',url:'https://journals.sagepub.com/doi/10.1177/09388982251329331'},
-  {yr:'2025',t:'Development of an online tool for the assessment of difficulties in mathematics for 2nd and 3rd grade primary school students',a:'Pappas, M., Polychroni, F., Mylonas, K., Drigas, A.',j:'Special Education, Citizenship and Mental Health',url:'https://eproceedings.epublishing.ekt.gr/'},
-  {yr:'2025',t:'Lack of context modulation in human single neuron responses in the medial temporal lobe',a:'Rey, H. G., Panagiotaropoulos, T. I., Gutierrez, L., … Kochen, S., Quian Quiroga, R.',j:'Cell Reports',url:'https://pubmed.ncbi.nlm.nih.gov/39823228/'},
-  {yr:'2024',t:'Cybersickness in virtual reality: the role of individual differences, its effects on cognitive functions and motor skills, and intensity differences during and after immersion',a:'Kourtesis, P., Papadopoulou, A., Roussos, P.',j:'Virtual Worlds',url:'https://doi.org/10.3390/virtualworlds3010004'},
-  {yr:'2024',t:'Reading self-concept, trait emotional intelligence and anxiety of primary school children with dyslexia',a:'Polychroni, F., Antoniou, A.-S., Kofa, O., Charitaki, G.',j:'Frontiers in Education',url:'https://doi.org/10.3389/feduc.2024.1371627'},
-  {yr:'2024',t:'Rethinking engagement: insights from conceptual change research',a:'Kyriakopoulou, N., Skopeliti, I.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.35395'},
-  {yr:'2024',t:'Parkinson’s disease and driving fitness: a systematic review of the existing guidelines',a:'Stamatelos, P., Economou, A., Yannis, G., Stefanis, L., Papageorgiou, S. G.',j:'Movement Disorders Clinical Practice',url:'https://doi.org/10.1002/mdc3.13942'},
-  {yr:'2024',t:'The Beck Depression Inventory-II in community-dwelling middle-aged and older Greeks: factor structure and demographic associations',a:'Economou, A., Konsolaki, E., Kalsi, I. A., Psychountaki, M.',j:'Sage Open',url:'https://doi.org/10.1177/21582440241252264'},
-  {yr:'2024',t:'An integrative view of the role of prefrontal cortex in consciousness',a:'Panagiotaropoulos, T. I.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2024.04.028'},
-  {yr:'2024',t:'Spontaneously emerging internal models of visual sequences combine abstract and event-specific information in the prefrontal cortex',a:'Bellet, M. E., Gay, M., Bellet, J., Jarraya, B., Dehaene, S., van Kerkoerle, T., Panagiotaropoulos, T. I.',j:'Cell Reports',url:'https://doi.org/10.1016/j.celrep.2024.113952'},
-  {yr:'2024',t:'Clinical implications of brain asymmetries',a:'Ocklenburg, S., Mundorf, A., Gerrits, R., Karlsson, E. M., Papadatou-Pastou, M., Vingerhoets, G.',j:'Nature Reviews Neurology',url:'https://doi.org/10.1038/s41582-024-00974-8'},
-  {yr:'2024',t:'Perception and cognition in ancient Greek philosophy and contemporary neuroscience',a:'Skaliora, I.',j:'In: Cognition in Ancient Greek Philosophy and its Reception (Academia Verlag/Nomos)',url:'https://www.researchgate.net/publication/384591162_Perception_and_Cognition_in_Ancient_Greek_Philosophy_and_Contemporary_Neuroscience'},
-  {yr:'2024',t:'An acoustic analysis of the sixth vowel of Modern Greek',a:'Lengeris, A., Pantelidis, N.',j:'Journal of Greek Linguistics',url:'https://www.researchgate.net/publication/389986208'},
-  {yr:'2024',t:'The association between individual food groups, limbic system white matter tracts, and episodic memory: initial data from the Aiginition Longitudinal Biomarker Investigation of Neurodegeneration (ALBION) study',a:'Christidi, F., Drouka, A., … Velonakis, G., … Scarmeas, N.',j:'Nutrients',url:'https://doi.org/10.3390/nu16162766'},
-  {yr:'2024',t:'Mediterranean diet and brain functional connectivity in a population without dementia',a:'Karavasilis, E., Balomenos, V., Christidi, F., Velonakis, G., … Scarmeas, N.',j:'Frontiers in Neuroimaging',url:'https://doi.org/10.3389/fnimg.2024.1473399'},
-  {yr:'2024',t:'Limbic network and Papez circuit involvement in ALS: imaging and clinical profiles in GGGGCC hexanucleotide carriers in C9orf72 and C9orf72-negative patients',a:'Christidi, F., Kleinerova, J., Tan, E. L., … Bede, P.',j:'Biology',url:'https://doi.org/10.3390/biology13070504'},
-  {yr:'2023',t:'Bistability of prefrontal states gates access to consciousness',a:'Dwarakanath, A., Kapoor, V., … Panagiotaropoulos, T. I.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2023.02.027'},
-  {yr:'2023',t:'Benchmarking geospatial question answering engines using the dataset GeoQuestions1089',a:'Kefalidis, S.-A., Punjani, D., Tsalapati, E., … Koubarakis, M., Maret, P.',j:'ISWC 2023 (Lecture Notes in Computer Science)',url:'https://doi.org/10.1007/978-3-031-47243-5_15'},
-  {yr:'2023',t:'Executive functions and language processing in persons with aphasia (Editorial)',a:'Andreou, M., Peristeri, E., Varlokosta, S.',j:'Frontiers in Psychology',url:'https://doi.org/10.3389/fpsyg.2023.1183870'},
-  {yr:'2023',t:'The acquisition of relative clauses in autism: the role of executive functions and language',a:'Peristeri, E., Kamona, X., Varlokosta, S.',j:'Journal of Autism and Developmental Disorders',url:'https://doi.org/10.1007/s10803-023-06159-4'},
-  {yr:'2023',t:'Methodologies for assessing morphosyntactic ability in people with Alzheimer’s disease',a:'Varlokosta, S., Fragkopoulou, K., Arfani, D., Manouilidou, Ch.',j:'International Journal of Language & Communication Disorders',url:'https://doi.org/10.1111/1460-6984.12862'},
-  {yr:'2023',t:'The role of selective Satb1 deletion in somatostatin-expressing interneurons on endogenous network activity and the transition to epilepsy',a:'Vasilopoulos, N., Kaplanian, A., Vinos, M., … Denaxa, M., Skaliora, I.',j:'Journal of Neuroscience Research',url:'https://onlinelibrary.wiley.com/doi/10.1002/jnr.25156'},
-  {yr:'2023',t:'Fear conditioning by proxy: the role of high-affinity nicotinic acetylcholine receptors',a:'Chalkea, Z. S., Papavranoussi-Daponte, D., … Konsolaki, E., Skaliora, I.',j:'International Journal of Molecular Sciences',url:'https://doi.org/10.3390/ijms242015143'},
-  {yr:'2023',t:'Testamentary capacity assessment in dementia using artificial intelligence: prospects and challenges',a:'Economou, A., Kontos, J.',j:'Frontiers in Psychiatry',url:'https://doi.org/10.3389/fpsyt.2023.1137792'},
-  {yr:'2023',t:'Trait anxiety and interference in the emotional Stroop task in young and old adults',a:'Kamboureli, C., Economou, A.',j:'Current Psychology',url:'https://doi.org/10.1007/s12144-021-02199-0'},
-  {yr:'2023',t:'Primary school students with reading comprehension difficulties and students with learning disabilities: exploring their goal orientations, classroom goal structures, and self-regulated learning strategies',a:'Kampylafka, C., Polychroni, F., Antoniou, A.-S.',j:'Behavioral Sciences',url:'https://doi.org/10.3390/bs13020078'},
-  {yr:'2023',t:'Hippocampal metabolic alterations in amyotrophic lateral sclerosis: a magnetic resonance spectroscopy study',a:'Christidi, F., Argyropoulos, G. D., … Velonakis, G., … Bede, P.',j:'Life',url:'https://doi.org/10.3390/life13020571'},
-  {yr:'2023',t:'Predominant polarity as a neurobiological specifier in bipolar disorder: evidence from a multimodal neuroimaging study',a:'Argyropoulos, G. D., Christidi, F., … Velonakis, G., … Smyrnis, N., … Ferentinos, P.',j:'Progress in Neuro-Psychopharmacology & Biological Psychiatry',url:'https://doi.org/10.1016/j.pnpbp.2023.110718'},
-  {yr:'2022',t:'GABAB- and GABAA-receptor-mediated regulation of Up and Down states across development',a:'Kaplanian, A., Vinos, M., Skaliora, I.',j:'The Journal of Physiology',url:'https://doi.org/10.1113/JP282736'},
-  {yr:'2022',t:'Examining the relationship between oral language skills and executive functions: evidence from Greek-speaking 4–5-year-old children with and without developmental language disorder',a:'Kalliontzi, E., Ralli, A. M., Palikara, O., Roussos, P.',j:'Research in Developmental Disabilities',url:'https://doi.org/10.1016/j.ridd.2022.104215'},
-  {yr:'2022',t:'Decomposing response times in Williams syndrome in separate cognitive processes',a:'Katsimpokis, D., van Maanen, L., Varlokosta, S.',j:'Language, Cognition and Neuroscience',url:'https://doi.org/10.1080/23273798.2021.1985151'},
-  {yr:'2022',t:'The intergenerational transmission of self-esteem in adolescence: gender-birth order-specific pathways and parenting as a mediator',a:'Mastellou, E.-S., Tantaros, S.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.31758'},
-  {yr:'2022',t:'Mathematical Profile Test: adaptation & standardization in Greek',a:'Karagiannakis, G., Roussos, P., Polychroni, F.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.29151'},
-  {yr:'2022',t:'Decoding internally generated transitions of conscious contents in the prefrontal cortex without subjective reports',a:'Kapoor, V., Dwarakanath, A., Safavi, S., Werner, J., Besserve, M., Panagiotaropoulos, T. I., Logothetis, N. K.',j:'Nature Communications',url:'https://doi.org/10.1038/s41467-022-28897-2'},
-  {yr:'2022',t:'Decoding rapidly presented visual stimuli from prefrontal ensembles without report nor post-perceptual processing',a:'Bellet, J., Gay, M., Dwarakanath, A., Jarraya, B., van Kerkoerle, T., Dehaene, S., Panagiotaropoulos, T. I.',j:'Neuroscience of Consciousness',url:'https://doi.org/10.1093/nc/niac005'},
-  {yr:'2022',t:'Structural and functional brain changes in X-linked Charcot-Marie-Tooth disease: insights from a multimodal neuroimaging study',a:'Karavasilis, E., Christidi, F., … Koutsis, G., Velonakis, G.',j:'Neuroradiology',url:'https://doi.org/10.1007/s00234-021-02730-x'},
-  {yr:'2021',t:'Towards clinically relevant oculomotor biomarkers in early schizophrenia',a:'Athanasopoulos, F., Saprikis, O. V., Margeli, M., Klein, C., Smyrnis, N.',j:'Frontiers in Behavioral Neuroscience',url:'https://doi.org/10.3389/fnbeh.2021.688683'},
-  {yr:'2021',t:'Evaluating a computerized adaptive testing version of a cognitive ability test using a simulation study',a:'Tsaousis, I., Sideridis, G. D., AlGhamdi, H. M.',j:'Journal of Psychoeducational Assessment',url:'https://doi.org/10.1177/07342829211027753'},
-  {yr:'2021',t:'Tensor methods in computer vision and deep learning',a:'Panagakis, Y., Kossaifi, J., Chrysos, G., et al.',j:'Proceedings of the IEEE',url:'https://doi.org/10.1109/JPROC.2021.3074329'},
-  {yr:'2021',t:'SEWA DB: A rich database for audio-visual emotion and sentiment research in the wild',a:'Kossaifi, J., Walecki, R., Panagakis, Y., et al.',j:'IEEE Transactions on Pattern Analysis and Machine Intelligence',url:'https://doi.org/10.1109/TPAMI.2019.2944808'},
-  {yr:'2021',t:'Genotype-associated cerebellar profiles in ALS: focal cerebellar pathology and cerebro-cerebellar connectivity alterations',a:'Bede, P., Chipika, R. H., Christidi, F., … Velonakis, G., … Hardiman, O.',j:'Journal of Neurology, Neurosurgery & Psychiatry',url:'https://doi.org/10.1136/jnnp-2021-326854'},
-  {yr:'2021',t:'Cerebro-cerebellar white matter connectivity in bipolar disorder and associated polarity subphenotypes',a:'Argyropoulos, G. D., Christidi, F., Karavasilis, E., Velonakis, G., … Ferentinos, P.',j:'Progress in Neuro-Psychopharmacology & Biological Psychiatry',url:'https://doi.org/10.1016/j.pnpbp.2020.110034'},
-  {yr:'2020',t:'Human handedness: A meta-analysis',a:'Papadatou-Pastou, M., Ntolka, E., Schmitz, J., et al.',j:'Psychological Bulletin',url:'https://doi.org/10.1037/bul0000229'},
-  {yr:'2019',t:'Assessment of mathematics difficulties for second and third graders: cognitive and psychological parameters',a:'Pappas, M. A., Polychroni, F., Drigas, A. S.',j:'Behavioral Sciences',url:'https://www.mdpi.com/2076-328X/9/7/76'},
-  {yr:'2019',t:'Sex differences in the hypothalamic–pituitary–adrenal axis: an obstacle to antidepressant drug development?',a:'Kokras, N., Hodes, G. E., Bangasser, D. A., Dalla, C.',j:'British Journal of Pharmacology',url:'https://doi.org/10.1111/bph.14710'},
-  {yr:'2019',t:'Ontop-spatial: Ontop of geospatial databases',a:'Bereta, K., Xiao, G., Koubarakis, M.',j:'Journal of Web Semantics',url:'https://doi.org/10.1016/j.websem.2019.100514'},
-  {yr:'2018',t:'Nonmonotonic spatial structure of interneuronal correlations in prefrontal microcircuits',a:'Safavi, S., Dwarakanath, A., Kapoor, V., Werner, J., Hatsopoulos, N. G., Logothetis, N. K., Panagiotaropoulos, T. I.',j:'Proceedings of the National Academy of Sciences',url:'https://doi.org/10.1073/pnas.1802356115'},
-  {yr:'2018',t:'The clinical and radiological spectrum of hippocampal pathology in amyotrophic lateral sclerosis',a:'Christidi, F., Karavasilis, E., Velonakis, G., et al.',j:'Frontiers in Neurology',url:'https://doi.org/10.3389/fneur.2018.00523'},
-  {yr:'2017',t:'Is it the Earth that turns or the Sun that goes behind the mountains? Students’ misconceptions about the day/night cycle after reading a science text',a:'Vosniadou, S., Skopeliti, I.',j:'International Journal of Science Education',url:'https://doi.org/10.1080/09500693.2017.1361557'},
-  {yr:'2017',t:'High-throughput analysis of in-vitro LFP electrophysiological signals: a validated workflow/software package',a:'Tsakanikas, P., Sigalas, C., Rigas, P., Skaliora, I.',j:'Scientific Reports',url:'https://doi.org/10.1038/s41598-017-03269-9'},
-  {yr:'2016',t:'Early signs of pathological cognitive aging in mice lacking high-affinity nicotinic receptors',a:'Konsolaki, E., Tsakanikas, P., Polissidis, A. V., Stamatakis, A., Skaliora, I.',j:'Frontiers in Aging Neuroscience',url:'https://doi.org/10.3389/fnagi.2016.00091'},
-  {yr:'2015',t:'Premature aging phenotype in mice lacking high-affinity nicotinic receptors: region-specific changes in layer V pyramidal cell morphology',a:'Konsolaki, E., Skaliora, I.',j:'Cerebral Cortex',url:'https://doi.org/10.1093/cercor/bhu019'},
-  {yr:'2015',t:'High-affinity nicotinic receptors modulate spontaneous cortical up states in vitro',a:'Sigalas, C., Rigas, P., Tsakanikas, P., Skaliora, I.',j:'Journal of Neuroscience',url:'https://doi.org/10.1523/JNEUROSCI.5222-14.2015'},
-  {yr:'2014',t:'Sex differences in animal models of psychiatric disorders',a:'Kokras, N., Dalla, C.',j:'British Journal of Pharmacology',url:'https://doi.org/10.1111/bph.12710'},
-  {yr:'2014',t:'Conceptual change from the framework theory side of the fence',a:'Vosniadou, S., Skopeliti, I.',j:'Science & Education',url:'https://doi.org/10.1007/s11191-013-9640-3'},
-  {yr:'2012',t:'Neuronal discharges and gamma oscillations explicitly reflect visual consciousness in the lateral prefrontal cortex',a:'Panagiotaropoulos, T. I., Deco, G., Kapoor, V., Logothetis, N. K.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2012.04.013'},
-  {yr:'2010',t:'Sex differences in animal models of depression and antidepressant response',a:'Dalla, C., Pitychoutis, P. M., Kokras, N., Papadopoulou-Daifoti, Z.',j:'Basic & Clinical Pharmacology & Toxicology',url:'https://doi.org/10.1111/j.1742-7843.2009.00516.x'}
+  {th:6,yr:'2026',t:'Rethinking handedness as a spectrum in clinical work and basic research',a:'Papadatou-Pastou, M.',j:'Nature Reviews Psychology',url:'https://doi.org/10.1038/s44159-026-00640-4'},
+  {th:6,yr:'2026',t:'Saccadic eye movements based classification of patients with obsessive-compulsive disorder, patients with schizophrenia and healthy controls using artificial neural networks',a:'Koliaraki, M. N., Smyrnis, N., Asvestas, P., et al.',j:'Cognitive Neurodynamics',url:'https://doi.org/10.1007/s11571-026-10414-6'},
+  {th:2,yr:'2026',t:'Pronoun production in the connected speech of Greek-speaking individuals with mild-to-moderate Alzheimer’s disease',a:'Fragkopoulou, K., Manouilidou, C., Markopoulos, G., Varlokosta, S.',j:'Journal of Neurolinguistics',url:'https://doi.org/10.1016/j.jneuroling.2026.101365'},
+  {th:2,yr:'2026',t:'Garden path processing in children with Autism Spectrum Disorders: evidence from eye-tracking',a:'Nerantzini, M., Peristeri, E., Alexandropoulou, S., Varlokosta, S.',j:'Research in Autism',url:'https://doi.org/10.1016/j.reia.2026.202968'},
+  {th:8,yr:'2026',t:'α5-containing nicotinic acetylcholine receptors regulate state transitions in cortical networks and modulate susceptibility to epileptiform discharges',a:'Kaplanian, A., Vinos, M., Maskos, U., Skaliora, I.',j:'Frontiers in Neural Circuits',url:'https://doi.org/10.3389/fncir.2026.1858893'},
+  {th:4,yr:'2026',t:'Sex-dependent alterations in behavioral development of mice lacking α5-nicotinic acetylcholine receptors',a:'Papavranoussi-Daponte, D., Marinos, P., Matala, E., Skaliora, I.',j:'Journal of Neuroscience Research',url:'https://doi.org/10.1002/jnr.70156'},
+  {th:2,yr:'2026',t:'Distribution of nouns, verbs, and adjectives in phonemic fluency tasks',a:'Economou, A.',j:'Journal of Clinical and Experimental Neuropsychology',url:'https://doi.org/10.1080/13803395.2026.2650424'},
+  {th:6,yr:'2026',t:'Mapping the brain’s glymphatic system',a:'Voumvourakis, K., Thomaidis, N. S., Tsiodras, S.',j:'Biomedicines',url:'https://doi.org/10.3390/biomedicines14020409'},
+  {th:6,yr:'2026',t:'Cerebral lateralization of writing in students at risk for dyslexia using functional transcranial Doppler ultrasonography',a:'Papadopoulou, A. K., Vlachos, F., Pervanidou, P., … Papadatou-Pastou, M.',j:'Royal Society Open Science',url:'https://doi.org/10.1098/rsos.260416'},
+  {th:3,yr:'2026',t:'State-dependent brain responsiveness, from local circuits to the whole brain',a:'Destexhe, A., Goldman, J. S., … Dwarakanath, A., Panagiotaropoulos, T. I., … Sanchez-Vives, M. V.',j:'eLife (reviewed preprint)',url:'https://elifesciences.org/reviewed-preprints/108768'},
+  {th:6,yr:'2026',t:'Anatomical associations between focal mitochondrial metabolism and patterns of neurodegeneration in amyotrophic lateral sclerosis',a:'Tahedl, M., Siah, W. F., … Christidi, F., Kleinerova, J., Bede, P.',j:'Annals of Neurology',url:'https://doi.org/10.1002/ana.78099'},
+  {th:3,yr:'2025',t:'Adversarial testing of global neuronal workspace and integrated information theories of consciousness',a:'Cogitate Consortium (incl. Panagiotaropoulos, T. I.)',j:'Nature',url:'https://doi.org/10.1038/s41586-025-08888-1'},
+  {th:8,yr:'2025',t:'Prefrontal cortex—nucleus reuniens—hippocampus network exhibits sex-differentiated responses to stress and antidepressant treatment in rats',a:'Kafetzopoulos, V., Kokras, N., … Sotiropoulos, I., Dalla, C.',j:'Psychopharmacology',url:'https://doi.org/10.1007/s00213-024-06667-w'},
+  {th:1,yr:'2025',t:'“Phone in the room, mind on the roam”: investigating the impact of mobile phone presence on distraction',a:'Christodoulou, A., Roussos, P.',j:'European Journal of Investigation in Health, Psychology and Education',url:'https://doi.org/10.3390/ejihpe15050074'},
+  {th:2,yr:'2025',t:'Narrative production and executive functions in post-stroke agrammatic aphasia',a:'Peristeri, E., Nerantzini, M., Drakoulaki, K., Boznou, A., Varlokosta, S.',j:'Aphasiology',url:'https://doi.org/10.1080/02687038.2024.2393221'},
+  {th:6,yr:'2025',t:'Handedness in mental and neurodevelopmental disorders: a systematic review and second-order meta-analysis',a:'Packheiser, J., Borawski, J., Berretz, G., Merklein, S. A., Papadatou-Pastou, M., Ocklenburg, S.',j:'Psychological Bulletin',url:'https://doi.org/10.1037/bul0000471'},
+  {th:2,yr:'2025',t:'What silent pauses can ‘tell’ us about the storytelling skills of autistic children: relations between pausing, language skills and executive functions',a:'Peristeri, E., Drakoulaki, K., Boznou, A., Nerantzini, M., Gena, A., Lengeris, A., Varlokosta, S.',j:'Journal of Autism and Developmental Disorders',url:'https://doi.org/10.1007/s10803-024-06523-y'},
+  {th:1,yr:'2025',t:'Unveiling predictors of beat perception and rhythm discrimination in typically developing preschoolers',a:'Drakoulaki, K., Anagnostopoulou, C., Guasti, M., Mikros, G., Tillmann, B., Varlokosta, S.',j:'Music & Science',url:'https://doi.org/10.1177/20592043251383292'},
+  {th:2,yr:'2025',t:'Linguistic markers of autism spectrum disorder in narrative production: evidence from the Monkey Cartoon storytelling task of the Autism Diagnostic Observation Schedule',a:'Peristeri, E., Drakoulaki, K., Boznou, A., Nerantzini, M., Varlokosta, S.',j:'Autism & Developmental Language Impairments',url:'https://doi.org/10.1177/23969415251331045'},
+  {th:7,yr:'2025',t:'Changing pre-service teachers’ beliefs about self-regulated learning: the role of refutational texts and instructional analogies',a:'Skopeliti, I., Kyriakopoulou, N., Androutsopoulou, A.',j:'Behavioral Sciences',url:'https://doi.org/10.3390/bs15121623'},
+  {th:6,yr:'2025',t:'Mild cognitive impairment, Alzheimer’s disease dementia, and predictors of driving cessation: a 7-year longitudinal prospective study',a:'Stamatelos, P., Beratis, I. N., … Economou, A., … Papageorgiou, S.',j:'Journal of Alzheimer’s Disease',url:'https://doi.org/10.1177/13872877251333705'},
+  {th:7,yr:'2025',t:'Teacher–student relationships and psychosocial adjustment of students with specific learning disorders',a:'Polychroni, F., Kontaratou, D., Kyriakidou, E., Kakouris, V.',j:'Learning Disabilities: Research & Practice',url:'https://journals.sagepub.com/doi/10.1177/09388982251329331'},
+  {th:7,yr:'2025',t:'Development of an online tool for the assessment of difficulties in mathematics for 2nd and 3rd grade primary school students',a:'Pappas, M., Polychroni, F., Mylonas, K., Drigas, A.',j:'Special Education, Citizenship and Mental Health',url:'https://eproceedings.epublishing.ekt.gr/'},
+  {th:1,yr:'2025',t:'Lack of context modulation in human single neuron responses in the medial temporal lobe',a:'Rey, H. G., Panagiotaropoulos, T. I., Gutierrez, L., … Kochen, S., Quian Quiroga, R.',j:'Cell Reports',url:'https://pubmed.ncbi.nlm.nih.gov/39823228/'},
+  {th:1,yr:'2024',t:'Cybersickness in virtual reality: the role of individual differences, its effects on cognitive functions and motor skills, and intensity differences during and after immersion',a:'Kourtesis, P., Papadopoulou, A., Roussos, P.',j:'Virtual Worlds',url:'https://doi.org/10.3390/virtualworlds3010004'},
+  {th:7,yr:'2024',t:'Reading self-concept, trait emotional intelligence and anxiety of primary school children with dyslexia',a:'Polychroni, F., Antoniou, A.-S., Kofa, O., Charitaki, G.',j:'Frontiers in Education',url:'https://doi.org/10.3389/feduc.2024.1371627'},
+  {th:7,yr:'2024',t:'Rethinking engagement: insights from conceptual change research',a:'Kyriakopoulou, N., Skopeliti, I.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.35395'},
+  {th:6,yr:'2024',t:'Parkinson’s disease and driving fitness: a systematic review of the existing guidelines',a:'Stamatelos, P., Economou, A., Yannis, G., Stefanis, L., Papageorgiou, S. G.',j:'Movement Disorders Clinical Practice',url:'https://doi.org/10.1002/mdc3.13942'},
+  {th:9,yr:'2024',t:'The Beck Depression Inventory-II in community-dwelling middle-aged and older Greeks: factor structure and demographic associations',a:'Economou, A., Konsolaki, E., Kalsi, I. A., Psychountaki, M.',j:'Sage Open',url:'https://doi.org/10.1177/21582440241252264'},
+  {th:3,yr:'2024',t:'An integrative view of the role of prefrontal cortex in consciousness',a:'Panagiotaropoulos, T. I.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2024.04.028'},
+  {th:3,yr:'2024',t:'Spontaneously emerging internal models of visual sequences combine abstract and event-specific information in the prefrontal cortex',a:'Bellet, M. E., Gay, M., Bellet, J., Jarraya, B., Dehaene, S., van Kerkoerle, T., Panagiotaropoulos, T. I.',j:'Cell Reports',url:'https://doi.org/10.1016/j.celrep.2024.113952'},
+  {th:6,yr:'2024',t:'Clinical implications of brain asymmetries',a:'Ocklenburg, S., Mundorf, A., Gerrits, R., Karlsson, E. M., Papadatou-Pastou, M., Vingerhoets, G.',j:'Nature Reviews Neurology',url:'https://doi.org/10.1038/s41582-024-00974-8'},
+  {th:5,yr:'2024',t:'Perception and cognition in ancient Greek philosophy and contemporary neuroscience',a:'Skaliora, I.',j:'In: Cognition in Ancient Greek Philosophy and its Reception (Academia Verlag/Nomos)',url:'https://www.researchgate.net/publication/384591162_Perception_and_Cognition_in_Ancient_Greek_Philosophy_and_Contemporary_Neuroscience'},
+  {th:2,yr:'2024',t:'An acoustic analysis of the sixth vowel of Modern Greek',a:'Lengeris, A., Pantelidis, N.',j:'Journal of Greek Linguistics',url:'https://www.researchgate.net/publication/389986208'},
+  {th:6,yr:'2024',t:'The association between individual food groups, limbic system white matter tracts, and episodic memory: initial data from the Aiginition Longitudinal Biomarker Investigation of Neurodegeneration (ALBION) study',a:'Christidi, F., Drouka, A., … Velonakis, G., … Scarmeas, N.',j:'Nutrients',url:'https://doi.org/10.3390/nu16162766'},
+  {th:6,yr:'2024',t:'Mediterranean diet and brain functional connectivity in a population without dementia',a:'Karavasilis, E., Balomenos, V., Christidi, F., Velonakis, G., … Scarmeas, N.',j:'Frontiers in Neuroimaging',url:'https://doi.org/10.3389/fnimg.2024.1473399'},
+  {th:6,yr:'2024',t:'Limbic network and Papez circuit involvement in ALS: imaging and clinical profiles in GGGGCC hexanucleotide carriers in C9orf72 and C9orf72-negative patients',a:'Christidi, F., Kleinerova, J., Tan, E. L., … Bede, P.',j:'Biology',url:'https://doi.org/10.3390/biology13070504'},
+  {th:3,yr:'2023',t:'Bistability of prefrontal states gates access to consciousness',a:'Dwarakanath, A., Kapoor, V., … Panagiotaropoulos, T. I.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2023.02.027'},
+  {th:5,yr:'2023',t:'Benchmarking geospatial question answering engines using the dataset GeoQuestions1089',a:'Kefalidis, S.-A., Punjani, D., Tsalapati, E., … Koubarakis, M., Maret, P.',j:'ISWC 2023 (Lecture Notes in Computer Science)',url:'https://doi.org/10.1007/978-3-031-47243-5_15'},
+  {th:2,yr:'2023',t:'Executive functions and language processing in persons with aphasia (Editorial)',a:'Andreou, M., Peristeri, E., Varlokosta, S.',j:'Frontiers in Psychology',url:'https://doi.org/10.3389/fpsyg.2023.1183870'},
+  {th:2,yr:'2023',t:'The acquisition of relative clauses in autism: the role of executive functions and language',a:'Peristeri, E., Kamona, X., Varlokosta, S.',j:'Journal of Autism and Developmental Disorders',url:'https://doi.org/10.1007/s10803-023-06159-4'},
+  {th:2,yr:'2023',t:'Methodologies for assessing morphosyntactic ability in people with Alzheimer’s disease',a:'Varlokosta, S., Fragkopoulou, K., Arfani, D., Manouilidou, Ch.',j:'International Journal of Language & Communication Disorders',url:'https://doi.org/10.1111/1460-6984.12862'},
+  {th:8,yr:'2023',t:'The role of selective Satb1 deletion in somatostatin-expressing interneurons on endogenous network activity and the transition to epilepsy',a:'Vasilopoulos, N., Kaplanian, A., Vinos, M., … Denaxa, M., Skaliora, I.',j:'Journal of Neuroscience Research',url:'https://onlinelibrary.wiley.com/doi/10.1002/jnr.25156'},
+  {th:8,yr:'2023',t:'Fear conditioning by proxy: the role of high-affinity nicotinic acetylcholine receptors',a:'Chalkea, Z. S., Papavranoussi-Daponte, D., … Konsolaki, E., Skaliora, I.',j:'International Journal of Molecular Sciences',url:'https://doi.org/10.3390/ijms242015143'},
+  {th:6,yr:'2023',t:'Testamentary capacity assessment in dementia using artificial intelligence: prospects and challenges',a:'Economou, A., Kontos, J.',j:'Frontiers in Psychiatry',url:'https://doi.org/10.3389/fpsyt.2023.1137792'},
+  {th:4,yr:'2023',t:'Trait anxiety and interference in the emotional Stroop task in young and old adults',a:'Kamboureli, C., Economou, A.',j:'Current Psychology',url:'https://doi.org/10.1007/s12144-021-02199-0'},
+  {th:7,yr:'2023',t:'Primary school students with reading comprehension difficulties and students with learning disabilities: exploring their goal orientations, classroom goal structures, and self-regulated learning strategies',a:'Kampylafka, C., Polychroni, F., Antoniou, A.-S.',j:'Behavioral Sciences',url:'https://doi.org/10.3390/bs13020078'},
+  {th:6,yr:'2023',t:'Hippocampal metabolic alterations in amyotrophic lateral sclerosis: a magnetic resonance spectroscopy study',a:'Christidi, F., Argyropoulos, G. D., … Velonakis, G., … Bede, P.',j:'Life',url:'https://doi.org/10.3390/life13020571'},
+  {th:6,yr:'2023',t:'Predominant polarity as a neurobiological specifier in bipolar disorder: evidence from a multimodal neuroimaging study',a:'Argyropoulos, G. D., Christidi, F., … Velonakis, G., … Smyrnis, N., … Ferentinos, P.',j:'Progress in Neuro-Psychopharmacology & Biological Psychiatry',url:'https://doi.org/10.1016/j.pnpbp.2023.110718'},
+  {th:8,yr:'2022',t:'GABAB- and GABAA-receptor-mediated regulation of Up and Down states across development',a:'Kaplanian, A., Vinos, M., Skaliora, I.',j:'The Journal of Physiology',url:'https://doi.org/10.1113/JP282736'},
+  {th:2,yr:'2022',t:'Examining the relationship between oral language skills and executive functions: evidence from Greek-speaking 4–5-year-old children with and without developmental language disorder',a:'Kalliontzi, E., Ralli, A. M., Palikara, O., Roussos, P.',j:'Research in Developmental Disabilities',url:'https://doi.org/10.1016/j.ridd.2022.104215'},
+  {th:2,yr:'2022',t:'Decomposing response times in Williams syndrome in separate cognitive processes',a:'Katsimpokis, D., van Maanen, L., Varlokosta, S.',j:'Language, Cognition and Neuroscience',url:'https://doi.org/10.1080/23273798.2021.1985151'},
+  {th:4,yr:'2022',t:'The intergenerational transmission of self-esteem in adolescence: gender-birth order-specific pathways and parenting as a mediator',a:'Mastellou, E.-S., Tantaros, S.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.31758'},
+  {th:9,yr:'2022',t:'Mathematical Profile Test: adaptation & standardization in Greek',a:'Karagiannakis, G., Roussos, P., Polychroni, F.',j:'Psychology: The Journal of the Hellenic Psychological Society',url:'https://doi.org/10.12681/psy_hps.29151'},
+  {th:3,yr:'2022',t:'Decoding internally generated transitions of conscious contents in the prefrontal cortex without subjective reports',a:'Kapoor, V., Dwarakanath, A., Safavi, S., Werner, J., Besserve, M., Panagiotaropoulos, T. I., Logothetis, N. K.',j:'Nature Communications',url:'https://doi.org/10.1038/s41467-022-28897-2'},
+  {th:3,yr:'2022',t:'Decoding rapidly presented visual stimuli from prefrontal ensembles without report nor post-perceptual processing',a:'Bellet, J., Gay, M., Dwarakanath, A., Jarraya, B., van Kerkoerle, T., Dehaene, S., Panagiotaropoulos, T. I.',j:'Neuroscience of Consciousness',url:'https://doi.org/10.1093/nc/niac005'},
+  {th:6,yr:'2022',t:'Structural and functional brain changes in X-linked Charcot-Marie-Tooth disease: insights from a multimodal neuroimaging study',a:'Karavasilis, E., Christidi, F., … Koutsis, G., Velonakis, G.',j:'Neuroradiology',url:'https://doi.org/10.1007/s00234-021-02730-x'},
+  {th:6,yr:'2021',t:'Towards clinically relevant oculomotor biomarkers in early schizophrenia',a:'Athanasopoulos, F., Saprikis, O. V., Margeli, M., Klein, C., Smyrnis, N.',j:'Frontiers in Behavioral Neuroscience',url:'https://doi.org/10.3389/fnbeh.2021.688683'},
+  {th:9,yr:'2021',t:'Evaluating a computerized adaptive testing version of a cognitive ability test using a simulation study',a:'Tsaousis, I., Sideridis, G. D., AlGhamdi, H. M.',j:'Journal of Psychoeducational Assessment',url:'https://doi.org/10.1177/07342829211027753'},
+  {th:5,yr:'2021',t:'Tensor methods in computer vision and deep learning',a:'Panagakis, Y., Kossaifi, J., Chrysos, G., et al.',j:'Proceedings of the IEEE',url:'https://doi.org/10.1109/JPROC.2021.3074329'},
+  {th:5,yr:'2021',t:'SEWA DB: A rich database for audio-visual emotion and sentiment research in the wild',a:'Kossaifi, J., Walecki, R., Panagakis, Y., et al.',j:'IEEE Transactions on Pattern Analysis and Machine Intelligence',url:'https://doi.org/10.1109/TPAMI.2019.2944808'},
+  {th:6,yr:'2021',t:'Genotype-associated cerebellar profiles in ALS: focal cerebellar pathology and cerebro-cerebellar connectivity alterations',a:'Bede, P., Chipika, R. H., Christidi, F., … Velonakis, G., … Hardiman, O.',j:'Journal of Neurology, Neurosurgery & Psychiatry',url:'https://doi.org/10.1136/jnnp-2021-326854'},
+  {th:6,yr:'2021',t:'Cerebro-cerebellar white matter connectivity in bipolar disorder and associated polarity subphenotypes',a:'Argyropoulos, G. D., Christidi, F., Karavasilis, E., Velonakis, G., … Ferentinos, P.',j:'Progress in Neuro-Psychopharmacology & Biological Psychiatry',url:'https://doi.org/10.1016/j.pnpbp.2020.110034'},
+  {th:6,yr:'2020',t:'Human handedness: A meta-analysis',a:'Papadatou-Pastou, M., Ntolka, E., Schmitz, J., et al.',j:'Psychological Bulletin',url:'https://doi.org/10.1037/bul0000229'},
+  {th:7,yr:'2019',t:'Assessment of mathematics difficulties for second and third graders: cognitive and psychological parameters',a:'Pappas, M. A., Polychroni, F., Drigas, A. S.',j:'Behavioral Sciences',url:'https://www.mdpi.com/2076-328X/9/7/76'},
+  {th:8,yr:'2019',t:'Sex differences in the hypothalamic–pituitary–adrenal axis: an obstacle to antidepressant drug development?',a:'Kokras, N., Hodes, G. E., Bangasser, D. A., Dalla, C.',j:'British Journal of Pharmacology',url:'https://doi.org/10.1111/bph.14710'},
+  {th:5,yr:'2019',t:'Ontop-spatial: Ontop of geospatial databases',a:'Bereta, K., Xiao, G., Koubarakis, M.',j:'Journal of Web Semantics',url:'https://doi.org/10.1016/j.websem.2019.100514'},
+  {th:3,yr:'2018',t:'Nonmonotonic spatial structure of interneuronal correlations in prefrontal microcircuits',a:'Safavi, S., Dwarakanath, A., Kapoor, V., Werner, J., Hatsopoulos, N. G., Logothetis, N. K., Panagiotaropoulos, T. I.',j:'Proceedings of the National Academy of Sciences',url:'https://doi.org/10.1073/pnas.1802356115'},
+  {th:6,yr:'2018',t:'The clinical and radiological spectrum of hippocampal pathology in amyotrophic lateral sclerosis',a:'Christidi, F., Karavasilis, E., Velonakis, G., et al.',j:'Frontiers in Neurology',url:'https://doi.org/10.3389/fneur.2018.00523'},
+  {th:7,yr:'2017',t:'Is it the Earth that turns or the Sun that goes behind the mountains? Students’ misconceptions about the day/night cycle after reading a science text',a:'Vosniadou, S., Skopeliti, I.',j:'International Journal of Science Education',url:'https://doi.org/10.1080/09500693.2017.1361557'},
+  {th:8,yr:'2017',t:'High-throughput analysis of in-vitro LFP electrophysiological signals: a validated workflow/software package',a:'Tsakanikas, P., Sigalas, C., Rigas, P., Skaliora, I.',j:'Scientific Reports',url:'https://doi.org/10.1038/s41598-017-03269-9'},
+  {th:4,yr:'2016',t:'Early signs of pathological cognitive aging in mice lacking high-affinity nicotinic receptors',a:'Konsolaki, E., Tsakanikas, P., Polissidis, A. V., Stamatakis, A., Skaliora, I.',j:'Frontiers in Aging Neuroscience',url:'https://doi.org/10.3389/fnagi.2016.00091'},
+  {th:4,yr:'2015',t:'Premature aging phenotype in mice lacking high-affinity nicotinic receptors: region-specific changes in layer V pyramidal cell morphology',a:'Konsolaki, E., Skaliora, I.',j:'Cerebral Cortex',url:'https://doi.org/10.1093/cercor/bhu019'},
+  {th:8,yr:'2015',t:'High-affinity nicotinic receptors modulate spontaneous cortical up states in vitro',a:'Sigalas, C., Rigas, P., Tsakanikas, P., Skaliora, I.',j:'Journal of Neuroscience',url:'https://doi.org/10.1523/JNEUROSCI.5222-14.2015'},
+  {th:8,yr:'2014',t:'Sex differences in animal models of psychiatric disorders',a:'Kokras, N., Dalla, C.',j:'British Journal of Pharmacology',url:'https://doi.org/10.1111/bph.12710'},
+  {th:7,yr:'2014',t:'Conceptual change from the framework theory side of the fence',a:'Vosniadou, S., Skopeliti, I.',j:'Science & Education',url:'https://doi.org/10.1007/s11191-013-9640-3'},
+  {th:3,yr:'2012',t:'Neuronal discharges and gamma oscillations explicitly reflect visual consciousness in the lateral prefrontal cortex',a:'Panagiotaropoulos, T. I., Deco, G., Kapoor, V., Logothetis, N. K.',j:'Neuron',url:'https://doi.org/10.1016/j.neuron.2012.04.013'},
+  {th:8,yr:'2010',t:'Sex differences in animal models of depression and antidepressant response',a:'Dalla, C., Pitychoutis, P. M., Kokras, N., Papadopoulou-Daifoti, Z.',j:'Basic & Clinical Pharmacology & Toxicology',url:'https://doi.org/10.1111/j.1742-7843.2009.00516.x'}
 ];
 const pc=document.getElementById('pubs');
-pubs.forEach(p=>{
+const THEMES=[['Perception & Attention','Αντίληψη & Προσοχή'],['Language, Speech, Psycholinguistics & Neurolinguistics','Γλώσσα, Ομιλία, Ψυχογλωσσολογία & Νευρογλωσσολογία'],['Consciousness','Συνείδηση'],['Cognition & Development','Νόηση & Ανάπτυξη'],['NeuroAI & Models of Mind and Brain','NeuroAI & Μοντέλα Νου και Εγκεφάλου'],['Neuropsychology & Translational Neuroscience','Νευροψυχολογία & Μεταφραστική Νευροεπιστήμη'],['Learning & Educational Neuroscience','Μάθηση & Εκπαιδευτική Νευροεπιστήμη'],['Neuropsychopharmacology & Brain States','Νευροψυχοφαρμακολογία & Εγκεφαλικές Καταστάσεις'],['Psychometrics & Individual Differences','Ψυχομετρία & Ατομικές Διαφορές']];
+function pubRow(p){
   const d=document.createElement('a');d.className='pub';
   d.href=p.url;d.target='_blank';d.rel='noopener';
   d.innerHTML=`<div class="yr">${p.yr}</div>
     <div><div class="t">${p.t}</div><div class="a">${p.a}</div></div>
     <div class="j">${p.j}</div>`;
-  pc.appendChild(d);
-});
+  return d;
+}
+function renderPubs(mode){
+  pc.innerHTML='';
+  if(mode==='year'){ pubs.forEach(p=>pc.appendChild(pubRow(p))); }
+  else THEMES.forEach((t,k)=>{
+    const list=pubs.filter(p=>p.th===k+1); if(!list.length) return;
+    const g=document.createElement('details'); g.className='pub-group'; if(k===0) g.open=true;
+    g.innerHTML=`<summary><span class="pg-idx">${String(k+1).padStart(2,'0')}</span><span class="pg-name"><span data-en>${t[0]}</span><span data-gr>${t[1]}</span></span><span class="pg-count">${list.length}</span><span class="pg-chev">+</span></summary>`;
+    const box=document.createElement('div'); list.forEach(p=>box.appendChild(pubRow(p))); g.appendChild(box); pc.appendChild(g);
+  });
+  document.querySelectorAll('.pub-toggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+}
+document.querySelectorAll('.pub-toggle button').forEach(b=>b.onclick=()=>renderPubs(b.dataset.mode));
+renderPubs('theme');
 
 /* ---- Neural network canvas ---- */
 (function(){
